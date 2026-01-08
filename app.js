@@ -33,7 +33,7 @@ const menu = async () => {
 
     switch (choice) {
         case '1':
-            await addCustomer();
+            await createCustomer();
             break;
         case '2':
             await viewCustomers();
@@ -47,8 +47,6 @@ const menu = async () => {
         case '5':
             console.log("Exiting...");
             process.exit(0);
-        default:
-            console.log("Invalid choice. Please try again.");
     }
     menu();
 };
@@ -93,18 +91,6 @@ const deleteCustomer = async () => {
 };
 
 
-mongoose.connect(process.env.MONGO_URI, {
-    .then(() => console.log('Connected to MongoDB'))
-    .catch((err) => console.error(err));
-
-    const Customer = require('./models/customer');
-     const newCustomer = new Customer({
-        name: 'Jillian',
-        age: 19,
-    });
-
-    newCustomer.save()
-     })
 
 
 
